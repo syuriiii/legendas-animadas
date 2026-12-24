@@ -1,0 +1,13 @@
+# instalados / gerados
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+ponte-tscaps/ponte.log
+*.build.css
+*.build.json
+# segredos
+.env
+.env.*
+*.key
+*.pem

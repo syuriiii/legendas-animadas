@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Chama uma ferramenta do tscaps pela ponte.
+  tscaps list                      -> nomes das ferramentas
+  tscaps help <ferramenta>         -> descrição + esquema
+  tscaps <ferramenta> '<json>'     -> chama; imprime texto e salva imagens em /tmp/tsc-img/
+"""
+import base64, json, os, sys, urllib.request
+
+def call(tool, args=None):
+    req = urllib.request.Request("http://127.0.0.1:7788", data=json.dumps({"tool": tool, "args": args or {}}).encode())
+    with urllib.request.urlopen(req, timeout=3600) as r:
+        return json.loads(r.read())
+
+if len(sys.argv) < 2:
+    print(__doc__); sys.exit(1)
+cmd = sys.argv[1]
+if cmd in ("list", "help"):
+    tools = call("__list")["tools"]
+    if cmd == "list":
+        for t in tools: print(t["name"])
+    else:
+        t = next(t for t in tools if t["name"] == sys.argv[2])
+        print(t.get("description", "")); print(json.dumps(t.get("inputSchema"), indent=1, ensure_ascii=False))
+    sys.exit(0)
+args = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+out = call(cmd, args)
+if "error" in out:
+    print("ERRO:", out["error"]); sys.exit(2)
+os.makedirs("/tmp/tsc-img", exist_ok=True)
+n = 0
+for c in out.get("content", []):
+    if c.get("type") == "text":
+        print(c["text"])
+    elif c.get("type") == "image":
+        n += 1
+        p = f"/tmp/tsc-img/{cmd}-{n}.png"
+        open(p, "wb").write(base64.b64decode(c["data"]))
+        print(f"[imagem] {p}")
+if out.get("isError"): sys.exit(3)

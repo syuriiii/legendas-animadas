@@ -1,0 +1,100 @@
+{
+  "name": "Miragem · mistério",
+  "category": "magazine",
+  "description": "Light Fraunces serif; letters rise stretched from the baseline like heat haze and settle as each word is spoken, with the punch word in terracotta italic. Warm, cinematic mirage look.",
+  "addedOn": "2026-12-03",
+  "typography": {
+    "fontStack": "fraunces",
+    "fontWeight": 300,
+    "fontSize": 5.2,
+    "letterSpacing": -0.02,
+    "wordSpacing": 0.14,
+    "lineSpacing": 0,
+    "textCase": "none",
+    "textAlign": "center",
+    "italic": false
+  },
+  "styleControls": [
+    {
+      "id": "primary-color",
+      "label": "Texto",
+      "type": "color",
+      "default": "#FFF4EA",
+      "group": "style",
+      "subgroup": "colors"
+    },
+    {
+      "id": "tag-color",
+      "label": "Palavra-chave",
+      "type": "color",
+      "default": "#FF9F7A",
+      "group": "style",
+      "subgroup": "colors",
+      "legend": "Cor da palavra que carrega a frase."
+    },
+    {
+      "id": "accent-color",
+      "label": "Palavras de apoio",
+      "type": "color",
+      "default": "#FF9F7A",
+      "group": "style",
+      "subgroup": "colors"
+    },
+    {
+      "id": "tag-font-family",
+      "label": "Fonte de contraste",
+      "type": "font",
+      "default": "fraunces",
+      "group": "style",
+      "subgroup": "appearance",
+      "legend": "Fonte da palavra-chave e dos nomes."
+    },
+    {
+      "id": "tag-font-scale",
+      "label": "Tamanho do destaque",
+      "type": "float",
+      "default": 1.28,
+      "min": 0.8,
+      "max": 2.4,
+      "step": 0.05,
+      "group": "style",
+      "subgroup": "appearance"
+    }
+  ],
+  "segmentSplitters": [
+    {
+      "type": "boundary",
+      "mode": "clause"
+    },
+    {
+      "type": "optimal_limit_by_chars",
+      "maxChars": 24,
+      "minChars": 6
+    }
+  ],
+  "lineSplitter": {
+    "type": "balanced-pixel-width",
+    "minLines": 1,
+    "maxLines": 2,
+    "maxWidthRatio": 0.7
+  },
+  "alignment": {
+    "verticalAlign": "bottom",
+    "verticalOffset": 0.7,
+    "horizontalAlign": "center",
+    "horizontalOffset": 0.5
+  },
+  "effects": [
+    {
+      "type": "gap_free",
+      "enabled": true
+    },
+    {
+      "type": "smart_punctuation",
+      "enabled": true
+    }
+  ],
+  "rendering": {
+    "splitWordsIntoLetters": true
+  }
+}

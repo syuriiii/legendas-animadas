@@ -1,0 +1,7 @@
+/* Apple Garamond — arquivos enviados pelo usuário (uso pessoal; não publicar). Uma família só, três pesos. */
+@font-face { font-family: 'Apple Garamond'; src: url('./apple-garamond/AppleGaramond-Light.ttf') format('truetype'); font-weight: 300; font-style: normal; font-display: block; }
+@font-face { font-family: 'Apple Garamond'; src: url('./apple-garamond/AppleGaramond-LightItalic.ttf') format('truetype'); font-weight: 300; font-style: italic; font-display: block; }
+@font-face { font-family: 'Apple Garamond'; src: url('./apple-garamond/AppleGaramond.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Apple Garamond'; src: url('./apple-garamond/AppleGaramond-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Apple Garamond'; src: url('./apple-garamond/AppleGaramond-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Apple Garamond'; src: url('./apple-garamond/AppleGaramond-BoldItalic.ttf') format('truetype'); font-weight: 700; font-style: italic; font-display: block; }

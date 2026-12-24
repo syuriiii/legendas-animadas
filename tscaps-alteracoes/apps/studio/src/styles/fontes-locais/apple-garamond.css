@@ -1,0 +1,5 @@
+/* Substituta: sem os arquivos da Apple Garamond (fonte da Apple, uso pessoal, fora do repositório público),
+   o nome 'Apple Garamond' usa a EB Garamond. O instalar.sh troca este arquivo pelo original se achar os .ttf em
+   fontes-privadas/apple-garamond/. */
+@font-face { font-family: 'Apple Garamond'; src: url('../../../node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Apple Garamond'; src: url('../../../node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2') format('woff2'); font-weight: 300 700; font-style: italic; font-display: block; }

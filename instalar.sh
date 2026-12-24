@@ -14,6 +14,14 @@ if [ ! -d $E/tscaps/.git ]; then git clone -q https://github.com/francozanardi/t
 if [ -d "$AQUI/tscaps-alteracoes" ]; then
   git -C $E/tscaps checkout -q "$(cat "$AQUI/tscaps-alteracoes/BASE_COMMIT.txt")"
   cp -r "$AQUI/tscaps-alteracoes/." $E/tscaps/ && rm -f $E/tscaps/BASE_COMMIT.txt
+  FL=$E/tscaps/apps/studio/src/styles/fontes-locais
+  if ls "$AQUI"/fontes-privadas/apple-garamond/*.ttf >/dev/null 2>&1; then
+    mkdir -p $FL/apple-garamond && cp "$AQUI"/fontes-privadas/apple-garamond/*.ttf $FL/apple-garamond/
+    cp $FL/apple-garamond-original.css.txt $FL/apple-garamond.css
+    echo "   Apple Garamond original instalada"
+  else
+    echo "   Apple Garamond ausente: usando EB Garamond no lugar (ponha os .ttf em fontes-privadas/apple-garamond/)"
+  fi
 else
   echo "   (sem tscaps-alteracoes/ neste repositório: os modelos não entram no editor; veja INSTALAR.md)"
 fi

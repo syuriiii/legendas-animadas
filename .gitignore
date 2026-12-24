@@ -11,3 +11,7 @@ ponte-tscaps/ponte.log
 .env.*
 *.key
 *.pem
+# fonte da Apple (uso pessoal) — nunca publicar
+fontes-privadas/
+*.ttf
+*.otf

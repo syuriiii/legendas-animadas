@@ -1,0 +1,97 @@
+{
+  "name": "★ Vitrine · fundo claro",
+  "category": "classic",
+  "description": "Firm Inter on a translucent dark plate behind each line, with the punch word in italic champagne Apple Garamond; unsaid words wait dimmed. Readable premium look for interviews, podcasts and busy footage.",
+  "addedOn": "2026-12-03",
+  "typography": {
+    "fontStack": "inter",
+    "fontWeight": 700,
+    "fontSize": 3.9,
+    "letterSpacing": 0,
+    "wordSpacing": 0.12,
+    "lineSpacing": 0,
+    "textCase": "none",
+    "textAlign": "center",
+    "italic": false
+  },
+  "styleControls": [
+    {
+      "id": "primary-color",
+      "label": "Texto",
+      "type": "color",
+      "default": "#FFFFFF",
+      "group": "style",
+      "subgroup": "colors"
+    },
+    {
+      "id": "tag-color",
+      "label": "Palavra-chave",
+      "type": "color",
+      "default": "#F3D9A4",
+      "group": "style",
+      "subgroup": "colors",
+      "legend": "Cor da palavra que carrega a frase."
+    },
+    {
+      "id": "accent-color",
+      "label": "Palavras de apoio",
+      "type": "color",
+      "default": "#F3D9A4",
+      "group": "style",
+      "subgroup": "colors"
+    },
+    {
+      "id": "tag-font-family",
+      "label": "Fonte de contraste",
+      "type": "font",
+      "default": "apple-garamond",
+      "group": "style",
+      "subgroup": "appearance",
+      "legend": "Fonte da palavra-chave e dos nomes."
+    },
+    {
+      "id": "tag-font-scale",
+      "label": "Tamanho do destaque",
+      "type": "float",
+      "default": 1.28,
+      "min": 0.8,
+      "max": 2.4,
+      "step": 0.05,
+      "group": "style",
+      "subgroup": "appearance"
+    }
+  ],
+  "segmentSplitters": [
+    {
+      "type": "boundary",
+      "mode": "clause"
+    },
+    {
+      "type": "optimal_limit_by_chars",
+      "maxChars": 30,
+      "minChars": 6
+    }
+  ],
+  "lineSplitter": {
+    "type": "balanced-pixel-width",
+    "minLines": 1,
+    "maxLines": 2,
+    "maxWidthRatio": 0.78
+  },
+  "alignment": {
+    "verticalAlign": "bottom",
+    "verticalOffset": 0.7,
+    "horizontalAlign": "center",
+    "horizontalOffset": 0.5
+  },
+  "effects": [
+    {
+      "type": "gap_free",
+      "enabled": true
+    },
+    {
+      "type": "smart_punctuation",
+      "enabled": true
+    }
+  ]
+}

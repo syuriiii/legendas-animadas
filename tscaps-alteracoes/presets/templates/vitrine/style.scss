@@ -1,0 +1,71 @@
+@use '../_lib/segment-typography' as *;
+@use '../_lib/word-layout' as *;
+@use '../_lib/soft-drop-shadow' as *;
+@use '../_lib/animation/rise-in' as *;
+
+.segment {
+  @include segment-typography(
+    $font-family: 'Inter Variable',
+    $font-size: 3.9cqh,
+    $font-weight: 700,
+    $font-style: normal,
+    $letter-spacing: 0em,
+    $line-height: 1.08em,
+    $text-transform: none,
+    $color: #FFFFFF,
+  );
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  text-rendering: optimizeLegibility;
+  @include rise-in($element: 'segment', $distance: 0.28em, $delay: var(--on-segment-starts), $duration: 0.42s);
+}
+
+.line {
+  display: block;
+  position: relative;
+}
+
+.line + .line {
+  margin-top: var(--tscaps-line-spacing, 0em);
+}
+
+/* Placa escura atrás da linha, em pseudo-elemento para não entrar na medida da linha. */
+.line::before {
+  content: '';
+  position: absolute;
+  inset: -0.06em -0.42em;
+  background: rgba(8, 8, 10, 0.62);
+  border-radius: 0.22em;
+  z-index: -1;
+  pointer-events: none;
+}
+.segment {
+  isolation: isolate;
+}
+
+.word {
+  @include word-layout(0.12em);
+  position: relative;
+  text-shadow: soft-drop-shadow(0.05, 0.32);
+}
+
+.word-not-narrated-yet {
+  opacity: 0.38;
+}
+
+.word.accent {
+  color: var(--tscaps-accent-color, #F3D9A4);
+}
+
+/* A palavra que carrega a frase troca de família: é o contraste que dá o ar premium. */
+.word.emphasis, .word.entity, .word.number {
+  font-family: var(--tscaps-tag-font-family, 'Apple Garamond');
+  font-weight: 700;
+  font-style: italic;
+  font-size: calc(1em * var(--tscaps-tag-font-scale, 1.28));
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--tscaps-tag-color, #F3D9A4);
+  /* itálicos e manuscritas avançam sobre a palavra vizinha: um respiro extra dos dois lados */
+  margin: 0 calc(var(--tscaps-word-spacing, 0.12em) + 0.1em);
+}

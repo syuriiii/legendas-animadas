@@ -1,0 +1,83 @@
+@use '../_lib/animation/declared';
+@use '../_lib/animation/exit';
+@use '../_lib/segment-typography' as *;
+@use '../_lib/word-layout' as *;
+@use '../_lib/soft-drop-shadow' as *;
+
+/* Cortina — movimento "cortina". Gerado por modelos-premium/cinematicos.py. */
+.segment {
+  @include segment-typography(
+    $font-family: 'Archivo Variable',
+    $font-size: 4.6cqh,
+    $font-weight: 800,
+    $font-style: normal,
+    $letter-spacing: -0.03em,
+    $line-height: 1.08em,
+    $text-transform: none,
+  );
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  text-rendering: optimizeLegibility;
+}
+
+.line {
+  display: block;
+  position: relative;
+}
+
+.line + .line {
+  margin-top: var(--tscaps-line-spacing, 0em);
+}
+
+.word {
+  @include word-layout(0.12em);
+  position: relative;
+  text-shadow: soft-drop-shadow(0.05, 0.32);
+}
+
+.word.accent {
+  color: var(--tscaps-accent-color, #FFD6A0);
+}
+
+/* Contraste de fonte na palavra que carrega a frase. */
+.word.emphasis, .word.entity, .word.number {
+  font-family: var(--tscaps-tag-font-family, 'Bodoni Moda Variable');
+  font-weight: 600;
+  font-style: italic;
+  font-size: calc(1em * var(--tscaps-tag-font-scale, 1.35));
+  text-transform: none;
+  letter-spacing: 0em;
+  color: var(--tscaps-tag-color, #FFD6A0);
+  margin: 0 calc(var(--tscaps-word-spacing, 0.12em) + 0.1em);
+}
+
+.line {
+  clip-path: inset(-1.2em -2em -0.24em -2em);
+}
+
+.line + .line {
+  --cine-line-delay: 0.16s;
+}
+.line + .line + .line {
+  --cine-line-delay: 0.32s;
+}
+
+.word {
+  @include declared.animation('cine-cortina', 'word', $keyframes: ('cine-cortina',));
+  @include declared.plays('word', $entrance: cine-cortina 0.62s calc(var(--on-segment-starts) + var(--cine-line-delay, 0s) + var(--word-index) * 0.07s) cubic-bezier(0.16, 1, 0.3, 1) both);
+}
+
+.segment {
+  @include declared.animation('cine-saida-sobe', 'segment', $keyframes: ('cine-saida-sobe',), $end: 'exit');
+  @include declared.plays('segment', $exit: cine-saida-sobe exit.length(0.32s) exit.delay(var(--on-segment-ends), 0.32s) ease-in both);
+}
+
+@keyframes cine-cortina {
+  from { transform: translateY(1.35em) rotate(4deg); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes cine-saida-sobe {
+  to { opacity: 0; transform: translateY(-0.35em); filter: blur(0.05em); }
+}

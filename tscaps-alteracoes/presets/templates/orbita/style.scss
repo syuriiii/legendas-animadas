@@ -1,0 +1,84 @@
+@use '../_lib/animation/declared';
+@use '../_lib/animation/exit';
+@use '../_lib/segment-typography' as *;
+@use '../_lib/word-layout' as *;
+@use '../_lib/soft-drop-shadow' as *;
+
+/* Órbita — movimento "orbita". Gerado por modelos-premium/cinematicos.py. */
+.segment {
+  @include segment-typography(
+    $font-family: 'Syne Variable',
+    $font-size: 4.4cqh,
+    $font-weight: 700,
+    $font-style: normal,
+    $letter-spacing: -0.02em,
+    $line-height: 1.08em,
+    $text-transform: none,
+  );
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  text-rendering: optimizeLegibility;
+}
+
+.line {
+  display: block;
+  position: relative;
+}
+
+.line + .line {
+  margin-top: var(--tscaps-line-spacing, 0em);
+}
+
+.word {
+  @include word-layout(0.12em);
+  position: relative;
+  text-shadow: soft-drop-shadow(0.05, 0.32);
+}
+
+.word.accent {
+  color: var(--tscaps-accent-color, #C9B6FF);
+}
+
+/* Contraste de fonte na palavra que carrega a frase. */
+.word.emphasis, .word.entity, .word.number {
+  font-family: var(--tscaps-tag-font-family, 'Gloock');
+  font-weight: 400;
+  font-style: normal;
+  font-size: calc(1em * var(--tscaps-tag-font-scale, 1.3));
+  text-transform: none;
+  letter-spacing: 0em;
+  color: var(--tscaps-tag-color, #C9B6FF);
+  margin: 0 calc(var(--tscaps-word-spacing, 0.12em) + 0.1em);
+}
+
+.line {
+  perspective: 6em;
+}
+
+.line + .line {
+  --cine-line-delay: 0.16s;
+}
+.line + .line + .line {
+  --cine-line-delay: 0.32s;
+}
+
+.word {
+  transform-origin: 50% 50% -1.2em;
+  @include declared.animation('cine-orbita', 'word', $keyframes: ('cine-orbita',));
+  @include declared.plays('word', $entrance: cine-orbita 0.75s calc(var(--on-segment-starts) + var(--cine-line-delay, 0s) + var(--word-index) * 0.07s) cubic-bezier(0.16, 1, 0.3, 1) both);
+}
+
+.segment {
+  @include declared.animation('cine-saida-recua', 'segment', $keyframes: ('cine-saida-recua',), $end: 'exit');
+  @include declared.plays('segment', $exit: cine-saida-recua exit.length(0.4s) exit.delay(var(--on-segment-ends), 0.4s) ease-in both);
+}
+
+@keyframes cine-orbita {
+  from { transform: rotateY(-88deg); opacity: 0; filter: blur(0.05em); }
+  35% { opacity: 1; }
+  to { transform: none; opacity: 1; filter: blur(0); }
+}
+
+@keyframes cine-saida-recua {
+  to { opacity: 0; transform: scale(0.94); filter: blur(0.08em); }
+}

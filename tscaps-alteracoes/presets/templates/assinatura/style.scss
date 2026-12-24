@@ -1,0 +1,82 @@
+@use '../_lib/animation/declared';
+@use '../_lib/animation/exit';
+@use '../_lib/segment-typography' as *;
+@use '../_lib/word-layout' as *;
+@use '../_lib/soft-drop-shadow' as *;
+
+/* Assinatura — movimento "assinatura". Gerado por modelos-premium/cinematicos.py. */
+.segment {
+  @include segment-typography(
+    $font-family: 'Outfit Variable',
+    $font-size: 3.6cqh,
+    $font-weight: 300,
+    $font-style: normal,
+    $letter-spacing: 0.16em,
+    $line-height: 1.08em,
+    $text-transform: uppercase,
+  );
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  text-rendering: optimizeLegibility;
+}
+
+.line {
+  display: block;
+  position: relative;
+}
+
+.line + .line {
+  margin-top: var(--tscaps-line-spacing, 0em);
+}
+
+.word {
+  @include word-layout(0.2em);
+  position: relative;
+  text-shadow: soft-drop-shadow(0.05, 0.32);
+}
+
+.word.accent {
+  color: var(--tscaps-accent-color, #F0CF8E);
+}
+
+/* Contraste de fonte na palavra que carrega a frase. */
+.word.emphasis, .word.entity, .word.number {
+  font-family: var(--tscaps-tag-font-family, 'Great Vibes');
+  font-weight: 400;
+  font-style: normal;
+  font-size: calc(1em * var(--tscaps-tag-font-scale, 2.0));
+  text-transform: none;
+  letter-spacing: 0em;
+  color: var(--tscaps-tag-color, #F0CF8E);
+  margin: 0 calc(var(--tscaps-word-spacing, 0.2em) + 0.16em);
+  text-shadow: 0 0 0.06em var(--tscaps-tag-color, #F0CF8E), 0 0 0.42em color-mix(in srgb, var(--tscaps-tag-color, #F0CF8E) 50%, transparent), soft-drop-shadow(0.05, 0.32);
+}
+
+.word {
+  @include declared.animation('cine-sobe', 'word', $keyframes: ('cine-sobe',));
+  @include declared.plays('word', $entrance: cine-sobe 0.5s var(--on-word-being-narrated-starts) cubic-bezier(0.16, 1, 0.3, 1) both);
+}
+.word.emphasis, .word.entity, .word.number {
+  @include declared.animation('cine-escreve', 'word', $keyframes: ('cine-escreve',));
+  @include declared.plays('word', $entrance: cine-escreve
+    min(0.9s, calc(var(--on-segment-ends, 1s) - var(--on-word-being-narrated-starts)) * 0.6)
+    var(--on-word-being-narrated-starts) cubic-bezier(0.45, 0.05, 0.35, 1) both);
+}
+
+.segment {
+  @include declared.animation('cine-saida-sobe', 'segment', $keyframes: ('cine-saida-sobe',), $end: 'exit');
+  @include declared.plays('segment', $exit: cine-saida-sobe exit.length(0.32s) exit.delay(var(--on-segment-ends), 0.32s) ease-in both);
+}
+
+@keyframes cine-sobe {
+  from { opacity: 0; transform: translateY(0.3em); filter: blur(0.06em); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes cine-escreve {
+  from { clip-path: inset(-0.6em 100% -0.6em -0.4em); }
+  to { clip-path: inset(-0.6em -0.4em -0.6em -0.4em); }
+}
+
+@keyframes cine-saida-sobe {
+  to { opacity: 0; transform: translateY(-0.35em); filter: blur(0.05em); }
+}

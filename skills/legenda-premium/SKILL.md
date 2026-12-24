@@ -102,6 +102,8 @@ Para um modelo novo ou mudar um existente:
    ponha o modelo num nível em `colecao.py`;
 4. `ponte-tscaps/recompilar.sh` de novo para a miniatura entrar; `cd tscaps && pnpm templates:contract` deve passar;
 5. regere o catálogo e acrescente o modelo na tabela acima.
+6. **Guarde no repositório** (`/home/user/legendas-animadas`, público): rode `ponte-tscaps/salvar-alteracoes.sh`
+   (copia o que mudou dentro do tscaps, sem a Apple Garamond), depois commit e push.
 Ajuste pontual só para um vídeo (sem criar modelo): `set_style_controls`, `set_sheet_css`, `set_element_css`.
 
 ## Se algo falhar

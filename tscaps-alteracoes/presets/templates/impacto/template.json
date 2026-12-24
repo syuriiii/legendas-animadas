@@ -1,0 +1,125 @@
+{
+  "name": "Impacto · fitness",
+  "category": "viral",
+  "description": "Black Montserrat capitals with an outline popping in, the spoken word in lime, and the punch word in a lime italic Apple Garamond serif in natural casing. High-energy look for fitness, sport and sales hooks.",
+  "addedOn": "2026-12-03",
+  "typography": {
+    "fontStack": "montserrat",
+    "fontWeight": 900,
+    "fontSize": 5.0,
+    "letterSpacing": -0.02,
+    "wordSpacing": 0.12,
+    "lineSpacing": 0,
+    "textCase": "uppercase",
+    "textAlign": "center",
+    "italic": false
+  },
+  "styleControls": [
+    {
+      "id": "primary-color",
+      "label": "Texto",
+      "type": "color",
+      "default": "#FFFFFF",
+      "group": "style",
+      "subgroup": "colors"
+    },
+    {
+      "id": "tag-color",
+      "label": "Palavra-chave",
+      "type": "color",
+      "default": "#C6F432",
+      "group": "style",
+      "subgroup": "colors",
+      "legend": "Cor da palavra que carrega a frase."
+    },
+    {
+      "id": "accent-color",
+      "label": "Palavras de apoio",
+      "type": "color",
+      "default": "#C6F432",
+      "group": "style",
+      "subgroup": "colors"
+    },
+    {
+      "id": "highlight-color",
+      "label": "Palavra falada",
+      "type": "color",
+      "default": "#C6F432",
+      "group": "style",
+      "subgroup": "colors"
+    },
+    {
+      "id": "outline-color",
+      "label": "Contorno",
+      "type": "color",
+      "default": "#000000",
+      "group": "style",
+      "subgroup": "colors"
+    },
+    {
+      "id": "outline-thickness",
+      "label": "Espessura do contorno",
+      "type": "float",
+      "default": 0.07,
+      "min": 0,
+      "max": 0.3,
+      "step": 0.01,
+      "unit": "em",
+      "group": "style",
+      "subgroup": "appearance"
+    },
+    {
+      "id": "tag-font-family",
+      "label": "Fonte de contraste",
+      "type": "font",
+      "default": "apple-garamond",
+      "group": "style",
+      "subgroup": "appearance",
+      "legend": "Fonte da palavra-chave e dos nomes."
+    },
+    {
+      "id": "tag-font-scale",
+      "label": "Tamanho do destaque",
+      "type": "float",
+      "default": 1.3,
+      "min": 0.8,
+      "max": 2.4,
+      "step": 0.05,
+      "group": "style",
+      "subgroup": "appearance"
+    }
+  ],
+  "segmentSplitters": [
+    {
+      "type": "boundary",
+      "mode": "clause"
+    },
+    {
+      "type": "optimal_limit_by_chars",
+      "maxChars": 18,
+      "minChars": 6
+    }
+  ],
+  "lineSplitter": {
+    "type": "balanced-pixel-width",
+    "minLines": 1,
+    "maxLines": 2,
+    "maxWidthRatio": 0.7
+  },
+  "alignment": {
+    "verticalAlign": "bottom",
+    "verticalOffset": 0.7,
+    "horizontalAlign": "center",
+    "horizontalOffset": 0.5
+  },
+  "effects": [
+    {
+      "type": "gap_free",
+      "enabled": true
+    },
+    {
+      "type": "smart_punctuation",
+      "enabled": true
+    }
+  ]
+}

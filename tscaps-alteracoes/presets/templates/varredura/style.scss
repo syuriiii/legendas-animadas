@@ -1,0 +1,79 @@
+@use '../_lib/animation/declared';
+@use '../_lib/animation/exit';
+@use '../_lib/segment-typography' as *;
+@use '../_lib/word-layout' as *;
+@use '../_lib/soft-drop-shadow' as *;
+
+/* Varredura — movimento "varredura". Gerado por modelos-premium/cinematicos.py. */
+.segment {
+  @include segment-typography(
+    $font-family: 'Space Grotesk Variable',
+    $font-size: 4.4cqh,
+    $font-weight: 600,
+    $font-style: normal,
+    $letter-spacing: -0.02em,
+    $line-height: 1.08em,
+    $text-transform: none,
+  );
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  text-rendering: optimizeLegibility;
+}
+
+.line {
+  display: block;
+  position: relative;
+}
+
+.line + .line {
+  margin-top: var(--tscaps-line-spacing, 0em);
+}
+
+.word {
+  @include word-layout(0.12em);
+  position: relative;
+  text-shadow: soft-drop-shadow(0.05, 0.32);
+}
+
+.word.accent {
+  color: var(--tscaps-accent-color, #FFC36B);
+}
+
+/* Contraste de fonte na palavra que carrega a frase. */
+.word.emphasis, .word.entity, .word.number {
+  font-family: var(--tscaps-tag-font-family, 'Yellowtail');
+  font-weight: 400;
+  font-style: normal;
+  font-size: calc(1em * var(--tscaps-tag-font-scale, 1.45));
+  text-transform: none;
+  letter-spacing: 0em;
+  color: var(--tscaps-tag-color, #FFC36B);
+  margin: 0 calc(var(--tscaps-word-spacing, 0.12em) + 0.14em);
+}
+
+
+.line + .line {
+  --cine-line-delay: 0.16s;
+}
+.line + .line + .line {
+  --cine-line-delay: 0.32s;
+}
+
+.line {
+  @include declared.animation('cine-varredura', 'line', $keyframes: ('cine-varredura',));
+  @include declared.plays('line', $entrance: cine-varredura 0.7s calc(var(--on-segment-starts) + var(--cine-line-delay, 0s)) cubic-bezier(0.65, 0, 0.35, 1) both);
+}
+
+.segment {
+  @include declared.animation('cine-saida-sobe', 'segment', $keyframes: ('cine-saida-sobe',), $end: 'exit');
+  @include declared.plays('segment', $exit: cine-saida-sobe exit.length(0.32s) exit.delay(var(--on-segment-ends), 0.32s) ease-in both);
+}
+
+@keyframes cine-varredura {
+  from { clip-path: inset(-0.8em 100% -0.8em -1em); transform: translateX(-0.25em); }
+  to { clip-path: inset(-0.8em -1em -0.8em -1em); transform: none; }
+}
+
+@keyframes cine-saida-sobe {
+  to { opacity: 0; transform: translateY(-0.35em); filter: blur(0.05em); }
+}

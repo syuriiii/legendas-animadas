@@ -1,0 +1,77 @@
+@use '../_lib/animation/declared';
+@use '../_lib/animation/exit';
+@use '../_lib/segment-typography' as *;
+@use '../_lib/word-layout' as *;
+@use '../_lib/soft-drop-shadow' as *;
+
+/* Prisma — movimento "prisma". Gerado por modelos-premium/cinematicos.py. */
+.segment {
+  @include segment-typography(
+    $font-family: 'Unbounded Variable',
+    $font-size: 3.7cqh,
+    $font-weight: 700,
+    $font-style: normal,
+    $letter-spacing: -0.02em,
+    $line-height: 1.08em,
+    $text-transform: uppercase,
+  );
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  text-rendering: optimizeLegibility;
+}
+
+.line {
+  display: block;
+  position: relative;
+}
+
+.line + .line {
+  margin-top: var(--tscaps-line-spacing, 0em);
+}
+
+.word {
+  @include word-layout(0.12em);
+  position: relative;
+  text-shadow: soft-drop-shadow(0.05, 0.32);
+}
+
+.word.accent {
+  color: var(--tscaps-accent-color, #9CF6FF);
+}
+
+/* Contraste de fonte na palavra que carrega a frase. */
+.word.emphasis, .word.entity, .word.number {
+  font-family: var(--tscaps-tag-font-family, 'Apple Garamond');
+  font-weight: 400;
+  font-style: italic;
+  font-size: calc(1em * var(--tscaps-tag-font-scale, 1.45));
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--tscaps-tag-color, #9CF6FF);
+  margin: 0 calc(var(--tscaps-word-spacing, 0.12em) + 0.12em);
+}
+
+.word {
+  @include declared.animation('cine-prisma', 'word', $keyframes: ('cine-prisma',));
+  @include declared.plays('word', $entrance: cine-prisma 0.42s var(--on-word-being-narrated-starts) cubic-bezier(0.16, 1, 0.3, 1) both);
+}
+
+.segment {
+  @include declared.animation('cine-saida-corte', 'segment', $keyframes: ('cine-saida-corte',), $end: 'exit');
+  @include declared.plays('segment', $exit: cine-saida-corte exit.length(0.12s) exit.delay(var(--on-segment-ends), 0.12s) linear both);
+}
+
+@keyframes cine-prisma {
+  from {
+    opacity: 0;
+    transform: skewX(-14deg) scale(1.18);
+    text-shadow: -0.16em 0 0 rgba(255, 40, 90, 0.85), 0.16em 0 0 rgba(0, 230, 255, 0.85);
+  }
+  30% { opacity: 1; }
+  60% { text-shadow: -0.04em 0 0 rgba(255, 40, 90, 0.7), 0.04em 0 0 rgba(0, 230, 255, 0.7); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cine-saida-corte {
+  to { opacity: 0; }
+}

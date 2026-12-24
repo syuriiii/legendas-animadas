@@ -1,0 +1,64 @@
+@use '../_lib/segment-typography' as *;
+@use '../_lib/word-layout' as *;
+@use '../_lib/soft-drop-shadow' as *;
+@use '../_lib/text-stroke' as *;
+@use '../_lib/animation/pop-in' as *;
+@use '../_lib/animation/scale-in' as *;
+
+.segment {
+  @include segment-typography(
+    $font-family: 'Bricolage Grotesque Variable',
+    $font-size: 4.6cqh,
+    $font-weight: 800,
+    $font-style: normal,
+    $letter-spacing: -0.02em,
+    $line-height: 1.08em,
+    $text-transform: none,
+    $color: #FFFFFF,
+  );
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  text-rendering: optimizeLegibility;
+}
+
+.line {
+  display: block;
+  position: relative;
+}
+
+.line + .line {
+  margin-top: var(--tscaps-line-spacing, 0em);
+}
+
+.word {
+  @include word-layout(0.12em);
+  position: relative;
+  text-shadow: soft-drop-shadow(0.05, 0.32);
+  @include text-stroke(0.07em, var(--tscaps-outline-color, #000000));
+  @include pop-in($element: 'word', $amount: 0.12, $delay: var(--on-word-being-narrated-starts), $duration: 0.3s);
+}
+
+.word.accent {
+  color: var(--tscaps-accent-color, #141414);
+}
+
+/* A palavra que carrega a frase troca de família: é o contraste que dá o ar premium. */
+.word.emphasis, .word.entity, .word.number {
+  font-family: var(--tscaps-tag-font-family, 'Apple Garamond');
+  font-weight: 400;
+  font-style: italic;
+  font-size: calc(1em * var(--tscaps-tag-font-scale, 1.22));
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--tscaps-tag-color, #141414);
+  /* itálicos e manuscritas avançam sobre a palavra vizinha: um respiro extra dos dois lados */
+  margin: 0 calc(var(--tscaps-word-spacing, 0.12em) + 0.1em);
+  background: #FF8FB1;
+  padding: 0.02em 0.22em 0.06em;
+  border-radius: 0.16em;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+  box-shadow: 0 0.08em 0.22em rgba(0, 0, 0, 0.35);
+  rotate: -3deg;
+  @include scale-in($element: 'word', $from: 0.55, $peak: 1.08, $delay: var(--on-word-being-narrated-starts), $from-opacity: 1, $duration: 0.34s);
+}

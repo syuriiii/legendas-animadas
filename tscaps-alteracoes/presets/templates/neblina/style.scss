@@ -1,0 +1,73 @@
+@use '../_lib/animation/declared';
+@use '../_lib/animation/exit';
+@use '../_lib/segment-typography' as *;
+@use '../_lib/word-layout' as *;
+@use '../_lib/soft-drop-shadow' as *;
+
+/* Neblina — movimento "neblina". Gerado por modelos-premium/cinematicos.py. */
+.segment {
+  @include segment-typography(
+    $font-family: 'Apple Garamond',
+    $font-size: 5.0cqh,
+    $font-weight: 700,
+    $font-style: normal,
+    $letter-spacing: -0.01em,
+    $line-height: 1.08em,
+    $text-transform: none,
+  );
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  text-rendering: optimizeLegibility;
+}
+
+.line {
+  display: block;
+  position: relative;
+}
+
+.line + .line {
+  margin-top: var(--tscaps-line-spacing, 0em);
+}
+
+.word {
+  @include word-layout(0.12em);
+  position: relative;
+  text-shadow: soft-drop-shadow(0.05, 0.32);
+}
+
+.word.accent {
+  color: var(--tscaps-accent-color, #F2B8B0);
+}
+
+/* Contraste de fonte na palavra que carrega a frase. */
+.word.emphasis, .word.entity, .word.number {
+  font-family: var(--tscaps-tag-font-family, 'Apple Garamond');
+  font-weight: 700;
+  font-style: italic;
+  font-size: calc(1em * var(--tscaps-tag-font-scale, 1.25));
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--tscaps-tag-color, #F2B8B0);
+  margin: 0 calc(var(--tscaps-word-spacing, 0.12em) + 0.1em);
+  text-shadow: 0 0 0.06em var(--tscaps-tag-color, #F2B8B0), 0 0 0.42em color-mix(in srgb, var(--tscaps-tag-color, #F2B8B0) 50%, transparent), soft-drop-shadow(0.05, 0.32);
+}
+
+.word {
+  @include declared.animation('cine-neblina', 'word', $keyframes: ('cine-neblina',));
+  @include declared.plays('word', $entrance: cine-neblina 0.8s calc(var(--on-word-being-narrated-starts) - 0.08s) cubic-bezier(0.16, 1, 0.3, 1) both);
+}
+
+.segment {
+  @include declared.animation('cine-saida-nevoa', 'segment', $keyframes: ('cine-saida-nevoa',), $end: 'exit');
+  @include declared.plays('segment', $exit: cine-saida-nevoa exit.length(0.4s) exit.delay(var(--on-segment-ends), 0.4s) ease-in both);
+}
+
+@keyframes cine-neblina {
+  from { opacity: 0; filter: blur(0.32em); transform: scaleX(1.28) translateY(-0.06em); }
+  45% { opacity: 0.85; }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+@keyframes cine-saida-nevoa {
+  to { opacity: 0; filter: blur(0.18em); transform: scale(1.04); }
+}

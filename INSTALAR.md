@@ -23,11 +23,12 @@ crie essa pasta ou troque o caminho nos scripts. Indique o Chromium com `TSCAPS_
 | `skills/legenda-premium/` | A skill principal (como escolher modelo, marcar palavras, exportar) |
 | `skills/legenda-inteligente/` | Versão alternativa em HyperFrames (número contando, zoom, flash, emoji) |
 | `modelos-premium/` | `COLECAO.md` (guia rápido), `colecao.py` (níveis), fichas, gerador, prévias |
-| `tscaps-alteracoes/` | (pendente) o que mudamos dentro do tscaps: modelos gerados, miniaturas, registro das fontes |
+| `tscaps-alteracoes/` | Só o que mudamos dentro do tscaps: modelos gerados, miniaturas, registro das fontes (atualize com `ponte-tscaps/salvar-alteracoes.sh`) |
 | `ponte-tscaps/` | Comandos de linha para usar o tscaps sem abrir o editor |
 | `legenda-ia/` | Transcritor WhisperX, versão HyperFrames e vídeo de teste |
 
 ## Atenção
-- A **Apple Garamond** é uma fonte da Apple, de uso pessoal: **não** está neste repositório (ele é público).
-  Para instalá-la, ponha os .ttf em `tscaps/apps/studio/src/styles/fontes-locais/apple-garamond/` depois de instalar.
+- A **Apple Garamond** é uma fonte da Apple, de uso pessoal: **não** está neste repositório (ele é público). Sem ela, os
+  modelos usam a EB Garamond no lugar. Para a original: antes de rodar o `instalar.sh`, ponha os 6 arquivos `.ttf` em
+  `fontes-privadas/apple-garamond/` (essa pasta é ignorada pelo git e nunca é enviada).
 - O tscaps é de outro autor (github.com/francozanardi/tscaps): este repositório não inclui o código dele.

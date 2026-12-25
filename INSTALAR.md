@@ -1,6 +1,6 @@
 # Legendas premium — como instalar
 
-Repositório com a skill `legenda-premium`, os 49 modelos (Favoritas, Especiais, Reservas), as fontes extras, a ponte de
+Repositório com a skill `legenda-premium`, os 69 modelos (Favoritas, Especiais, Reservas, Hollywood e ícones), as fontes extras, a ponte de
 comandos do tscaps e o transcritor WhisperX.
 
 ## Numa sessão nova do Claude Code (nuvem)

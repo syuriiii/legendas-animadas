@@ -19,4 +19,8 @@ FONTES = [
     ("allura", "Allura", ["@fontsource/allura/400.css"], "sans"),
     ("pinyon-script", "Pinyon Script", ["@fontsource/pinyon-script/400.css"], "sans"),
     ("yellowtail", "Yellowtail", ["@fontsource/yellowtail/400.css"], "sans"),
+    ("creepster", "Creepster", ["@fontsource/creepster/400.css"], "sans"),
+    ("limelight", "Limelight", ["@fontsource/limelight/400.css"], "serif"),
+    ("orbitron", "Orbitron Variable", ["@fontsource-variable/orbitron"], "sans"),
+    ("black-ops-one", "Black Ops One", ["@fontsource/black-ops-one/400.css"], "sans"),
 ]

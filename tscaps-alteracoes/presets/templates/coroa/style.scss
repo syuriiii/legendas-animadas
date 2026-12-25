@@ -1,0 +1,121 @@
+@use '../_lib/animation/declared';
+@use '../_lib/animation/exit';
+@use '../_lib/segment-typography' as *;
+@use '../_lib/word-layout' as *;
+@use '../_lib/soft-drop-shadow' as *;
+
+/* Coroa — movimento "coroa". Gerado por modelos-premium/cinematicos.py. */
+.segment {
+  @include segment-typography(
+    $font-family: 'Gloock',
+    $font-size: 4.6cqh,
+    $font-weight: 400,
+    $font-style: normal,
+    $letter-spacing: -0.01em,
+    $line-height: 1.08em,
+    $text-transform: none,
+  );
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  text-rendering: optimizeLegibility;
+}
+
+.line {
+  display: block;
+  position: relative;
+}
+
+.line + .line {
+  margin-top: var(--tscaps-line-spacing, 0em);
+}
+
+.word {
+  @include word-layout(0.12em);
+  position: relative;
+  text-shadow: soft-drop-shadow(0.05, 0.32);
+}
+
+.word.accent {
+  color: var(--tscaps-accent-color, #FFD56B);
+}
+
+/* Contraste de fonte na palavra que carrega a frase. */
+.word.emphasis, .word.entity, .word.number {
+  font-family: var(--tscaps-tag-font-family, 'Abril Fatface');
+  font-weight: 400;
+  font-style: normal;
+  font-size: calc(1em * var(--tscaps-tag-font-scale, 1.4));
+  text-transform: none;
+  letter-spacing: 0em;
+  color: var(--tscaps-tag-color, #FFD56B);
+  margin: 0 calc(var(--tscaps-word-spacing, 0.12em) + 0.2em);
+}
+
+.word {
+  @include declared.animation('hw-pula', 'word', $keyframes: ('hw-pula',));
+  @include declared.plays('word', $entrance: hw-pula 0.42s var(--on-word-being-narrated-starts) cubic-bezier(0.34, 1.45, 0.5, 1) both);
+}
+
+.word.emphasis, .word.entity, .word.number {
+  padding-top: 0.74em;
+  transform-origin: 50% 100%;
+  @include declared.animation('hw-reverencia', 'word', $keyframes: ('hw-reverencia', 'hw-coroa', 'hw-joias',));
+  @include declared.plays('word', $entrance: hw-reverencia min(1s, calc(var(--on-segment-ends, 1s) - var(--on-word-being-narrated-starts)) * 0.85) var(--on-word-being-narrated-starts) linear both);
+}
+.word.emphasis::before, .word.entity::before, .word.number::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -0.08em;
+  width: 1.1em;
+  height: 1.1em;
+  margin-left: -0.55em;
+  background: url('asset:icone-coroa') center / contain no-repeat;
+  filter: drop-shadow(0 0 0.14em rgba(255, 200, 60, 0.9)) drop-shadow(0 0.05em 0.05em rgba(0, 0, 0, 0.5));
+  animation: hw-coroa min(1s, calc(var(--on-segment-ends, 1s) - var(--on-word-being-narrated-starts)) * 0.85) var(--on-word-being-narrated-starts) linear both;
+}
+.word.emphasis::after, .word.entity::after, .word.number::after {
+  content: '';
+  position: absolute;
+  inset: -0.55em -0.5em -0.1em;
+  background: url('asset:icone-brilho') 0 20% / 0.42em no-repeat, url('asset:icone-brilho') 100% 6% / 0.5em no-repeat,
+    url('asset:icone-brilho') 96% 92% / 0.32em no-repeat;
+  animation: hw-joias 0.8s calc(var(--on-word-being-narrated-starts) + 0.32s) ease-in-out infinite alternate both;
+}
+
+.segment {
+  @include declared.animation('cine-saida-recua', 'segment', $keyframes: ('cine-saida-recua',), $end: 'exit');
+  @include declared.plays('segment', $exit: cine-saida-recua exit.length(0.4s) exit.delay(var(--on-segment-ends), 0.4s) ease-in both);
+}
+
+@keyframes hw-pula {
+  from { opacity: 0; transform: translateY(0.45em) scale(0.8); }
+  35% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hw-reverencia {
+  0% { opacity: 0; transform: translateY(0.4em); }
+  14% { opacity: 1; transform: none; }
+  34% { transform: none; }
+  40% { transform: scale(1.1, 0.74); }
+  54% { transform: scale(0.96, 1.08); }
+  68%, to { opacity: 1; transform: none; }
+}
+@keyframes hw-coroa {
+  0% { opacity: 0; transform: translateY(-2.6em) rotate(-50deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); }
+  10% { opacity: 1; }
+  36% { transform: translateY(0.14em) rotate(0deg); animation-timing-function: ease-out; }
+  52% { transform: translateY(-0.42em) rotate(12deg); animation-timing-function: ease-in; }
+  68% { transform: none; }
+  80% { transform: translateY(-0.08em) rotate(-4deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hw-joias {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cine-saida-recua {
+  to { opacity: 0; transform: scale(0.94); filter: blur(0.08em); }
+}

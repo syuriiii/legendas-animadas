@@ -1,15 +1,15 @@
 ---
 name: legenda-premium
-description: Legendas premium com contraste de fontes (estilo pack pago de Premiere/CapCut, mas bonito e chique) em qualquer vídeo, usando o tscaps com 49 modelos próprios organizados em Favoritas (12), Especiais (15) e Reservas (22), mais 55 nativos. O Claude escolhe o modelo pelo tom do vídeo e marca as palavras-chave pelo significado. Use SEMPRE que pedirem legenda, legendar, caption, legenda animada/bonita/premium/viral, ou mandarem um vídeo para legendar.
+description: Legendas premium com contraste de fontes (estilo pack pago de Premiere/CapCut, mas bonito e chique) em qualquer vídeo, usando o tscaps com 69 modelos próprios organizados em Favoritas (12), Especiais (15), Reservas (22) e Hollywood e ícones (20: fogo, raio, laser, terror, bomba, foguete, coroa...), mais 55 nativos. O Claude escolhe o modelo pelo tom do vídeo e marca as palavras-chave pelo significado. Use SEMPRE que pedirem legenda, legendar, caption, legenda animada/bonita/premium/viral, ou mandarem um vídeo para legendar.
 ---
 
-# Legenda premium (tscaps + 49 modelos próprios)
+# Legenda premium (tscaps + 69 modelos próprios)
 
 Você é o diretor de arte da legenda. Duas decisões são suas e são o que faz a legenda ser "inteligente":
 **qual modelo** combina com este vídeo e **quais palavras** carregam cada frase.
 
 Tudo em `/home/user/editor/`:
-- `tscaps/` editor (104 modelos), `ponte-tscaps/` comandos, `modelos-premium/` os 49 modelos (fichas, catálogo, prévias).
+- `tscaps/` editor (124 modelos), `ponte-tscaps/` comandos, `modelos-premium/` os 69 modelos (fichas, catálogo, prévias).
 - Comando `tscaps <ferramenta> '<json>'` chama qualquer ferramenta do tscaps (as mesmas da skill `tscaps-editor`,
   cujos guias em `.claude/skills/tscaps-editor/references/` valem aqui; onde ela diz "chame a ferramenta X", rode `tscaps X '{...}'`).
   `tscaps list`, `tscaps help <ferramenta>`. Imagens de `render_frames` saem em `/tmp/tsc-img/` — abra e olhe.
@@ -32,7 +32,7 @@ Tudo em `/home/user/editor/`:
 
 ## Escolher o modelo
 
-A coleção está organizada em 3 níveis em `/home/user/editor/modelos-premium/COLECAO.md` (leia antes de escolher;
+A coleção está organizada em 4 grupos em `/home/user/editor/modelos-premium/COLECAO.md` (leia antes de escolher;
 detalhes de cada ficha em `CATALOGO.md`). No editor os nomes aparecem como `★ Véu · cinema elegante`.
 
 1. **Se a pessoa nomeou um modelo** (pelo id ou pelo apelido: "no véu", "o do brilho", "o hacker"), use esse.
@@ -59,7 +59,26 @@ detalhes de cada ficha em `CATALOGO.md`). No editor os nomes aparecem como `★ 
    pulsar (emoção/fitness), impacto (fitness/venda agressiva).
 4. **Reservas** (capa, galeria, sussurro, caderno, dourado, noturno, jornal, confete, grafite, aurora, convergir, virada,
    rolagem, neblina, prisma, orbita, estrondo, varredura, queda, eco, ziper, fenda) só quando pedirem aquele efeito.
-   Os 55 nativos do tscaps (`tscaps list_catalog '{"catalog":"all_templates"}'`) só para um visual que nenhum nosso tem.
+5. **Hollywood e ícones** quando pedirem "cinema", "Hollywood", "louca", "com ícone/emoji", ou o assunto da frase for
+   exatamente o do efeito. Sempre com `emphasis` marcado: é a palavra-chave que dispara o efeito.
+
+| Efeito de cinema | Quando | Com ícone animado | Quando |
+|---|---|---|---|
+| **chamas** (pega fogo) | polêmica, promoção quente, treino | **bomba** (cai e explode) | revelação, notícia bombástica |
+| **raio** (cai do céu) | poder, virada, fé | **foguete** (voa com rastro) | crescimento, lançamento |
+| **laser** (corta a palavra) | tech, ação, segredo | **grana** (saco e chuva de notas) | venda, faturamento, desconto |
+| **terror** (susto e sangue) | erro grave, medo, história real | **coroa** (cai e encaixa) | autoridade, melhor do ano |
+| **colosso** (ouro 3D) | prêmio, meta batida, abertura | **abducao** (disco voador puxa as letras) | curiosidade, loucura |
+| **galaxia** (texto subindo no espaço) | "era uma vez", história | **claquete** (bate na fala) | bastidores, parte 1 |
+| **quadrinhos** (balão de impacto) | humor, herói, infantil | **sirene** (luz vermelha e azul) | alerta, golpe, urgente |
+| **holograma** (projeção azul) | IA, futuro, produto | **alvo** (mira trava) | meta, foco, estratégia |
+| **letreiro** (placa com lâmpadas) | estreia, evento, convite | **paixao** (coração bate) | amor, gratidão, família |
+| **projetor** (contagem do rolo) | nostalgia, antes e depois | **ideia** (lâmpada acende) | dica, sacada, ensino |
+
+   O ícone é fixo de cada modelo: escolha pelo assunto do vídeo, e não use mais de um destes por vídeo.
+   Em fundo claro evite `holograma`, `laser`, `galaxia` e `ideia`. `abducao`, `claquete` e `quadrinhos` são altos:
+   confira se não cobrem o rosto.
+6. Os 55 nativos do tscaps (`tscaps list_catalog '{"catalog":"all_templates"}'`) só para um visual que nenhum nosso tem.
 
 Ajustes finos: fundo muito claro → `vitrine` ou modelos com contorno (`manchete`, `impacto`); evite `neon`,
 `decodifica`, `cristal` e serifas finas sobre fundo claro. Fala muito rápida → evite os letra a letra (veu, lume,
@@ -92,7 +111,8 @@ por construção; se o espaçamento incomodar num caso, prefira um modelo palavr
 
 Os 20 modelos são fichas em `modelos-premium/modelos.py` (fonte base, fonte de contraste, cores, efeito: `brilho`,
 `placa`, `adesivo`, `marca`, `sublinhado`; fala: `apaga`/`cor`; entrada: `rise-in`/`fade-in`/`pop-in`).
-Os 29 cinematográficos ficam em `modelos-premium/cinematicos.py` (lista `CINE`; os movimentos em `MOV`, as saídas em `SAIDA`). Fontes extras (Instrument Serif, Cormorant, Bodoni Moda, Cinzel, Italiana, Gloock, Abril Fatface, Syne, Unbounded, Space Grotesk, Archivo, Outfit, Big Shoulders, League Gothic, Great Vibes, Allura, Pinyon Script, Yellowtail) estão em `fontes_novas_lista.py`.
+Os 29 cinematográficos ficam em `modelos-premium/cinematicos.py` (lista `CINE`; os movimentos em `MOV`, as saídas em `SAIDA`). Os 20 de Hollywood e ícones ficam em `modelos-premium/hollywood.py` (a mini-linguagem está no topo do arquivo) e os
+ícones em `tscaps/presets/templates/_assets/icone-*.svg` (Fluent Emoji da Microsoft, MIT; trocar com `icones.py`). Fontes extras (Creepster, Limelight, Orbitron, Black Ops One, Instrument Serif, Cormorant, Bodoni Moda, Cinzel, Italiana, Gloock, Abril Fatface, Syne, Unbounded, Space Grotesk, Archivo, Outfit, Big Shoulders, League Gothic, Great Vibes, Allura, Pinyon Script, Yellowtail) estão em `fontes_novas_lista.py`.
 Níveis e apelidos ficam em `modelos-premium/colecao.py` (promover/rebaixar = mudar o número). Modelos que mantêm a
 serifa de display original (Bodoni, Playfair…) estão em `MANTER_SERIFA` no mesmo arquivo.
 Para um modelo novo ou mudar um existente:

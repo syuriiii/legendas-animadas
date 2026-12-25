@@ -35,7 +35,7 @@ ln -sf $E/ponte-tscaps/preparar.sh /usr/local/bin/tscaps-preparar
 echo "== 4/5 transcrição (WhisperX)"
 [ -x $E/.venv/bin/python ] || python3 -m venv $E/.venv
 $E/.venv/bin/pip install -q "whisperx==3.8.6"
-echo "== 5/5 compilar o editor com os 49 modelos"
+echo "== 5/5 compilar o editor com os 69 modelos"
 BR=${TSCAPS_BROWSER:-/opt/pw-browsers/chromium}
 sed -i "s|/opt/pw-browsers/chromium|$BR|g" $E/ponte-tscaps/recompilar.sh $E/ponte-tscaps/servidor.mjs
 $E/ponte-tscaps/recompilar.sh

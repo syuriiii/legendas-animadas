@@ -2,6 +2,7 @@
 
 Nível 1 FAVORITAS — o time titular: a skill escolhe daqui primeiro.
 Nível 2 ESPECIAIS — para uma ocasião específica (moda, documentário, dica...).
+Nível 4 HOLLYWOOD E ÍCONES — efeito de cinema ou ícone animado junto da palavra; quando o vídeo pede barulho.
 Nível 3 RESERVAS  — continuam funcionando; use só se pedirem aquele efeito.
 
 O nome que aparece no editor vira "★ Véu · cinema elegante" (favoritas) ou "Ouro · luxo".
@@ -62,9 +63,30 @@ COLECAO = {
     "eco": (3, "música"),
     "ziper": (3, "estalo"),
     "fenda": (3, "glitch"),
+    # ---------------- HOLLYWOOD E ÍCONES (20)
+    "chamas": (4, "pega fogo"),
+    "raio": (4, "tempestade"),
+    "laser": (4, "corte de luz"),
+    "terror": (4, "filme de medo"),
+    "colosso": (4, "ouro 3D"),
+    "galaxia": (4, "saga espacial"),
+    "quadrinhos": (4, "super-herói"),
+    "holograma": (4, "futuro"),
+    "letreiro": (4, "noite de estreia"),
+    "projetor": (4, "cinema antigo"),
+    "bomba": (4, "explosão"),
+    "foguete": (4, "decolagem"),
+    "grana": (4, "chuva de dinheiro"),
+    "coroa": (4, "realeza"),
+    "abducao": (4, "disco voador"),
+    "claquete": (4, "gravando"),
+    "sirene": (4, "alerta"),
+    "alvo": (4, "mira"),
+    "paixao": (4, "corações"),
+    "ideia": (4, "lâmpada"),
 }
 
-NIVEIS = {1: "Favoritas", 2: "Especiais", 3: "Reservas"}
+NIVEIS = {1: "Favoritas", 2: "Especiais", 3: "Reservas", 4: "Hollywood e ícones"}
 
 # Modelos que mantêm a serifa de display original em vez da Apple Garamond: é a fonte que dá a cara deles.
 # (Cinzel, Italiana, Abril e Gloock nunca são trocadas; esta lista cobre Bodoni, Playfair, DM Serif e Fraunces.)

@@ -1,0 +1,91 @@
+@use '../_lib/animation/declared';
+@use '../_lib/animation/exit';
+@use '../_lib/segment-typography' as *;
+@use '../_lib/word-layout' as *;
+@use '../_lib/soft-drop-shadow' as *;
+
+/* Galáxia — movimento "galaxia". Gerado por modelos-premium/cinematicos.py. */
+.segment {
+  @include segment-typography(
+    $font-family: 'League Gothic Variable',
+    $font-size: 6.6cqh,
+    $font-weight: 400,
+    $font-style: normal,
+    $letter-spacing: 0.03em,
+    $line-height: 1.0em,
+    $text-transform: uppercase,
+  );
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  text-rendering: optimizeLegibility;
+}
+
+.line {
+  display: block;
+  position: relative;
+}
+
+.line + .line {
+  margin-top: var(--tscaps-line-spacing, 0em);
+}
+
+.word {
+  @include word-layout(0.14em);
+  position: relative;
+  text-shadow: soft-drop-shadow(0.05, 0.32);
+}
+
+.word.accent {
+  color: var(--tscaps-accent-color, #FFFFFF);
+}
+
+/* Contraste de fonte na palavra que carrega a frase. */
+.word.emphasis, .word.entity, .word.number {
+  font-family: var(--tscaps-tag-font-family, 'League Gothic Variable');
+  font-weight: 400;
+  font-style: normal;
+  font-size: calc(1em * var(--tscaps-tag-font-scale, 1.25));
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--tscaps-tag-color, #FFFFFF);
+  margin: 0 calc(var(--tscaps-word-spacing, 0.14em) + 0.1em);
+}
+
+.segment {
+  transform-origin: 50% 100%;
+  @include declared.animation('hw-galaxia', 'segment', $keyframes: ('hw-galaxia', 'hw-estrelas',));
+  @include declared.plays('segment', $entrance: hw-galaxia calc(var(--segment-duration) + 0.1s) var(--on-segment-starts) linear both);
+}
+.segment::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.035em;
+  height: 0.035em;
+  border-radius: 50%;
+  color: #FFFFFF;
+  background: currentColor;
+  box-shadow: -2.6em -0.9em, -1.7em 0.8em 0 0.01em, -0.9em -1.3em, 0.4em 1.1em, 1.2em -1em 0 0.012em, 2.1em 0.6em,
+    2.8em -0.4em, -3.1em 0.3em, 0.1em -1.6em 0 0.008em, 1.7em 1.4em, -2.2em 1.5em, 3.2em 1.1em;
+  animation: hw-estrelas 0.8s var(--on-segment-starts) ease-in-out infinite alternate;
+}
+
+.segment {
+  @include declared.animation('cine-saida-evapora', 'segment', $keyframes: ('cine-saida-evapora',), $end: 'exit');
+  @include declared.plays('segment', $exit: cine-saida-evapora exit.length(0.5s) exit.delay(var(--on-segment-ends), 0.5s) ease-in both);
+}
+
+@keyframes hw-galaxia {
+  from { opacity: 0; transform: perspective(7em) rotateX(46deg) translateY(1.7em) scale(1.35); }
+  12% { opacity: 1; }
+  to { opacity: 1; transform: perspective(7em) rotateX(46deg) translateY(-0.7em) scale(1.02); }
+}
+@keyframes hw-estrelas {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@keyframes cine-saida-evapora {
+  to { opacity: 0; filter: blur(0.22em); transform: translateY(-0.18em); }
+}

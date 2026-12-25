@@ -1,0 +1,119 @@
+@use '../_lib/animation/declared';
+@use '../_lib/animation/exit';
+@use '../_lib/segment-typography' as *;
+@use '../_lib/word-layout' as *;
+@use '../_lib/soft-drop-shadow' as *;
+
+/* Claquete — movimento "claquete". Gerado por modelos-premium/cinematicos.py. */
+.segment {
+  @include segment-typography(
+    $font-family: 'Bebas Neue',
+    $font-size: 5.6cqh,
+    $font-weight: 400,
+    $font-style: normal,
+    $letter-spacing: 0.03em,
+    $line-height: 1.08em,
+    $text-transform: uppercase,
+  );
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  text-rendering: optimizeLegibility;
+}
+
+.line {
+  display: block;
+  position: relative;
+}
+
+.line + .line {
+  margin-top: var(--tscaps-line-spacing, 0em);
+}
+
+.word {
+  @include word-layout(0.12em);
+  position: relative;
+  text-shadow: soft-drop-shadow(0.05, 0.32);
+}
+
+.word.accent {
+  color: var(--tscaps-accent-color, #FFD23F);
+}
+
+/* Contraste de fonte na palavra que carrega a frase. */
+.word.emphasis, .word.entity, .word.number {
+  font-family: var(--tscaps-tag-font-family, 'Bebas Neue');
+  font-weight: 400;
+  font-style: normal;
+  font-size: calc(1em * var(--tscaps-tag-font-scale, 1.3));
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--tscaps-tag-color, #FFFFFF);
+  margin: 0 calc(var(--tscaps-word-spacing, 0.12em) + 0.2em);
+}
+
+.word {
+  @include declared.animation('hw-bate', 'word', $keyframes: ('hw-bate',));
+  @include declared.plays('word', $entrance: hw-bate 0.3s var(--on-word-being-narrated-starts) cubic-bezier(0.2, 0.9, 0.25, 1.15) both);
+}
+
+.word.emphasis, .word.entity, .word.number {
+  isolation: isolate;
+  text-shadow: none;
+  padding: 0.62em 0.4em 0.16em;
+  margin-block: 0.12em;
+  @include declared.animation('hw-gravando', 'word', $keyframes: ('hw-gravando', 'hw-bate-claquete',));
+  @include declared.plays('word', $entrance: hw-gravando min(0.9s, calc(var(--on-segment-ends, 1s) - var(--on-word-being-narrated-starts)) * 0.85) calc(var(--on-word-being-narrated-starts) - 0.12s) linear both);
+}
+.word.emphasis::before, .word.entity::before, .word.number::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.02em;
+  height: 0.34em;
+  border-radius: 0.05em;
+  background: repeating-linear-gradient(115deg, #FFFFFF 0 0.24em, #15161A 0.24em 0.48em);
+  box-shadow: 0 0 0 0.03em #15161A;
+  transform-origin: 0 100%;
+  animation: hw-bate-claquete min(0.9s, calc(var(--on-segment-ends, 1s) - var(--on-word-being-narrated-starts)) * 0.85) calc(var(--on-word-being-narrated-starts) - 0.12s) linear both;
+}
+.word.emphasis::after, .word.entity::after, .word.number::after {
+  content: '';
+  position: absolute;
+  inset: 0.38em 0 0;
+  z-index: -1;
+  border-radius: 0.05em 0.05em 0.1em 0.1em;
+  background: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)) 0 0.13em / 100% 0.025em no-repeat, #15161A;
+  box-shadow: 0 0 0 0.03em #15161A, 0 0.12em 0.3em rgba(0, 0, 0, 0.55);
+}
+
+.segment {
+  @include declared.animation('cine-saida-corte', 'segment', $keyframes: ('cine-saida-corte',), $end: 'exit');
+  @include declared.plays('segment', $exit: cine-saida-corte exit.length(0.12s) exit.delay(var(--on-segment-ends), 0.12s) linear both);
+}
+
+@keyframes hw-bate {
+  from { opacity: 0; transform: scale(1.7); }
+  45% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hw-gravando {
+  0% { opacity: 0; transform: translateY(0.9em) rotate(5deg); }
+  16% { opacity: 1; transform: none; }
+  36% { transform: none; }
+  40% { transform: translateY(0.09em) scale(1.06, 0.95); }
+  50% { transform: translateY(-0.03em) rotate(-1.5deg); }
+  60%, to { opacity: 1; transform: none; }
+}
+@keyframes hw-bate-claquete {
+  0% { transform: rotate(-4deg); }
+  22% { transform: rotate(-27deg); animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6); }
+  38% { transform: rotate(0deg); }
+  48% { transform: rotate(-7deg); }
+  58%, to { transform: none; }
+}
+
+@keyframes cine-saida-corte {
+  to { opacity: 0; }
+}

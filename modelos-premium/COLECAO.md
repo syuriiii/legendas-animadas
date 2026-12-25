@@ -70,3 +70,44 @@ Folhas com a cara de cada um: `previas/colecao_favoritas.jpg`, `colecao_especiai
 | **eco** — música | Cada palavra sobe deixando rastros que se recolhem nela (eco empilhado) | archivo + allura | eco → sai corte |
 | **ziper** — estalo | Zíper: as letras alternadas entram de cima e de baixo e se fecham num estalo | space-grotesk + apple-garamond itálico | ziper → sai corte |
 | **fenda** — glitch | A palavra-chave chega fatiada em faixas deslocadas com separação RGB e se recompõe; na saída cada letra roda pelo canto como catavento | unbounded + apple-garamond itálico | fenda → sai catavento |
+
+## Hollywood e ícones (20)
+
+Os dez primeiros são cinema puro; nos dez últimos a palavra-chave já vem com o ícone animado. Precisam de `emphasis`
+marcado na frase (é ele que dispara o efeito).
+
+| Nome | Use para | Fontes | Movimento |
+|---|---|---|---|
+| **chamas** — pega fogo | A palavra-chave pega fogo: labaredas atrás, letras em brasa e fagulhas subindo. Polêmica, desafio, promoção quente, treino | anton + anton | chamas → sai desliga |
+| **raio** — tempestade | Um raio cai do céu em cima da palavra-chave, com clarão e tremor elétrico. Poder, virada, fé, energia, super-herói | archivo itálico + archivo itálico | raio → sai desliga |
+| **laser** — corte de luz | Um feixe de laser vermelho atravessa a tela e corta a palavra-chave letra por letra, que sai em brasa e esfria. Tech, ação, lançamento, segredo | orbitron + orbitron | laser → sai corte |
+| **terror** — filme de medo | Filme de terror: a palavra-chave dá um susto, treme e escorre sangue. Erros graves, medo, história real, Halloween | creepster + creepster | terror → sai desliga |
+| **colosso** — ouro 3D | Logotipo de estúdio: a palavra-chave gira em 3D, em ouro maciço com volume, e a luz corre pelas letras. Prêmio, meta batida, abertura grandiosa | montserrat + bungee | colosso → sai recua |
+| **galaxia** — saga espacial | Abertura de saga espacial: a frase inteira deitada em perspectiva, indo embora para o fundo entre as estrelas. Contar história, era uma vez, humor nerd | league-gothic + league-gothic | galaxia → sai evapora |
+| **quadrinhos** — super-herói | A palavra-chave estoura num balão de impacto de gibi, amarelo e vermelho, com pontinhos de impressão. Humor, herói, infantil, reação exagerada | bangers + bangers | quadrinhos → sai corte |
+| **holograma** — futuro | A palavra-chave é projetada como holograma azul, com cone de luz, linhas e falhas. IA, tecnologia, futuro, produto novo | outfit + outfit | holograma → sai desliga |
+| **letreiro** — noite de estreia | Placa de cinema com lâmpadas correndo em volta: a palavra-chave cai balançando na placa vermelha. Estreia, evento, convite, anúncio | limelight + limelight | letreiro → sai recua |
+| **projetor** — cinema antigo | Cinema antigo: a contagem regressiva do rolo gira atrás da palavra-chave e a imagem treme como película. Nostalgia, bastidores, antes e depois | limelight + limelight | projetor → sai corte |
+| **bomba** — explosão | Cai uma bomba, o pavio treme e ela explode na palavra-chave. Notícia bombástica, revelação, promoção | black-ops-one + black-ops-one | bomba → sai corte |
+| **foguete** — decolagem | Um foguete cruza a tela com rastro de fogo e puxa a palavra-chave. Crescimento, lançamento, resultado, escala | unbounded + unbounded | foguete → sai sobe |
+| **grana** — chuva de dinheiro | O saco de dinheiro cai ao lado e chovem notas e moedas na palavra-chave. Faturamento, desconto, comissão, renda | montserrat + montserrat | grana → sai corte |
+| **coroa** — realeza | A coroa despenca, quica e encaixa em cima da palavra-chave, que se espreme e brilha. Autoridade, rainha, melhor do ano, premium | gloock + abril-fatface | coroa → sai recua |
+| **abducao** — disco voador | Um disco voador chega e puxa as letras da palavra-chave num facho verde. Curiosidade, loucura, segredo, coisa de outro mundo | gabarito + gabarito | abducao → sai evapora |
+| **claquete** — gravando | A palavra-chave vem escrita numa claquete de cinema que bate na hora da fala. Bastidores, gravação, parte 1, ação | bebas-neue + bebas-neue | claquete → sai corte |
+| **sirene** — alerta | A sirene gira e a luz vermelha e azul pisca atrás da palavra-chave. Alerta, urgente, golpe, cuidado, última hora | oswald + oswald | sirene → sai corte |
+| **alvo** — mira | A mira de filme de espião fecha e trava na palavra-chave, com o alvo ao lado. Meta, foco, público certo, estratégia | space-grotesk + space-grotesk | alvo → sai recua |
+| **paixao** — corações | Um coração bate ao lado da palavra-chave e corações sobem dela. Amor, gratidão, casal, família, mãe, declaração | poppins + pacifico | paixao → sai evapora |
+| **ideia** — lâmpada | A lâmpada pisca, acende com raios de luz e ilumina a palavra-chave. Dica, ideia, sacada, explicação | manrope + permanent-marker | ideia → sai sobe |
+
+### De onde veio cada coisa
+
+Nada foi copiado: as ideias foram redesenhadas em CSS para o tscaps. Tudo com licença livre para uso comercial.
+
+- `chamas`, `raio`, `laser`: efeitos burn, thunderstorm e laseretch do [terminaltexteffects](https://github.com/ChrisBuilds/terminaltexteffects) (MIT).
+- `bomba`: a ideia de explodir e remontar vem do unstable, do mesmo terminaltexteffects (MIT).
+- `ideia`: a lâmpada que acende lembra o Filament, da [Codrops](https://github.com/codrops/TextCharacterAnimations) (MIT).
+- Entrada em pancada das palavras comuns: KineticSlam do [remotion-captions-kit](https://github.com/Fats403/remotion-captions-kit) (MIT).
+- Ícones: [Fluent Emoji Flat, da Microsoft](https://github.com/microsoft/fluentui-emoji) (MIT). Fogo, raio, sangue e claquete são desenhos próprios.
+- Fontes novas: Creepster, Limelight, Orbitron e Black Ops One (OFL).
+- Os demais efeitos (galaxia, quadrinhos, terror, projetor, letreiro, holograma, colosso, foguete, grana, coroa, abducao,
+  claquete, sirene, alvo, paixao) foram criados aqui.

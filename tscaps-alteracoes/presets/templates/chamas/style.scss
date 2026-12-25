@@ -1,0 +1,142 @@
+@use '../_lib/animation/declared';
+@use '../_lib/animation/exit';
+@use '../_lib/segment-typography' as *;
+@use '../_lib/word-layout' as *;
+@use '../_lib/soft-drop-shadow' as *;
+
+/* Chamas — movimento "chamas". Gerado por modelos-premium/cinematicos.py. */
+.segment {
+  @include segment-typography(
+    $font-family: 'Anton',
+    $font-size: 4.8cqh,
+    $font-weight: 400,
+    $font-style: normal,
+    $letter-spacing: 0.01em,
+    $line-height: 1.08em,
+    $text-transform: uppercase,
+  );
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  text-rendering: optimizeLegibility;
+}
+
+.line {
+  display: block;
+  position: relative;
+}
+
+.line + .line {
+  margin-top: var(--tscaps-line-spacing, 0em);
+}
+
+.word {
+  @include word-layout(0.12em);
+  position: relative;
+  text-shadow: soft-drop-shadow(0.05, 0.32);
+}
+
+.word.accent {
+  color: var(--tscaps-accent-color, #FFB21E);
+}
+
+/* Contraste de fonte na palavra que carrega a frase. */
+.word.emphasis, .word.entity, .word.number {
+  font-family: var(--tscaps-tag-font-family, 'Anton');
+  font-weight: 400;
+  font-style: normal;
+  font-size: calc(1em * var(--tscaps-tag-font-scale, 1.45));
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--tscaps-tag-color, #FFB21E);
+  margin: 0 calc(var(--tscaps-word-spacing, 0.12em) + 0.16em);
+}
+
+.word {
+  @include declared.animation('hw-bate', 'word', $keyframes: ('hw-bate',));
+  @include declared.plays('word', $entrance: hw-bate 0.3s var(--on-word-being-narrated-starts) cubic-bezier(0.2, 0.9, 0.25, 1.15) both);
+}
+
+.word.emphasis, .word.entity, .word.number {
+  isolation: isolate;
+  text-shadow: none;
+  padding-top: 0.62em;
+  @include declared.animation('hw-chamas', 'word', $keyframes: ('hw-chamas', 'hw-labareda', 'hw-fagulha', 'hw-brasa',));
+  @include declared.plays('word', $entrance: hw-chamas min(0.6s, calc(var(--on-segment-ends, 1s) - var(--on-word-being-narrated-starts)) * 0.85) var(--on-word-being-narrated-starts) cubic-bezier(0.16, 1, 0.3, 1) both);
+}
+.word.emphasis .letter, .word.entity .letter, .word.number .letter {
+  display: inline-block;
+  padding-top: 0.32em;  /* o fundo recortado pela letra precisa cobrir o acento (Í, Ã, Ó) */
+  margin-top: -0.32em;
+  color: transparent;
+  background: linear-gradient(0deg, #FFFFFF 10%, #FFF7B8 45%, #FFD84A 80%) 0 0 / 100% 180%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 0.025em #4A0500) drop-shadow(0 0 0.035em #4A0500) drop-shadow(0 0 0.06em #7A0C00);
+  @include declared.animation('letra', 'letter', $keyframes: ('hw-brasa',));
+  @include declared.plays('letter', $entrance: (hw-brasa 0.5s calc(var(--on-word-being-narrated-starts) + var(--letter-index) * -0.13s) ease-in-out infinite alternate));
+}
+.word.emphasis::before, .word.entity::before, .word.number::before {
+  content: '';
+  position: absolute;
+  left: -0.4em;
+  right: -0.4em;
+  bottom: -0.12em;
+  height: 1.85em;
+  z-index: -1;
+  background: url('asset:icone-chama') 0 100% / 1.5em 100% repeat-x;
+  -webkit-mask: radial-gradient(52% 56% at 50% 46%, #000 48%, transparent);
+  mask: radial-gradient(52% 56% at 50% 46%, #000 48%, transparent);
+  filter: drop-shadow(0 0 0.14em rgba(255, 80, 0, 0.8));
+  transform-origin: 50% 100%;
+  animation: hw-labareda 0.9s calc(var(--on-word-being-narrated-starts) - 0.05s) linear infinite;
+}
+.word.emphasis::after, .word.entity::after, .word.number::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  bottom: 0.4em;
+  width: 0.05em;
+  height: 0.05em;
+  border-radius: 50%;
+  color: #FFC247;
+  background: currentColor;
+  box-shadow: 0.5em 0.2em, 0.9em -0.3em 0 0.01em, 1.3em 0.1em, 1.75em -0.4em, 0.25em -0.5em, 1.1em 0.35em 0 0.012em, 2em 0.05em;
+  animation: hw-fagulha 1.1s var(--on-word-being-narrated-starts) ease-out infinite;
+}
+
+.segment {
+  @include declared.animation('cine-saida-desliga', 'segment', $keyframes: ('cine-saida-desliga',), $end: 'exit');
+  @include declared.plays('segment', $exit: cine-saida-desliga exit.length(0.35s) exit.delay(var(--on-segment-ends), 0.35s) linear both);
+}
+
+@keyframes hw-bate {
+  from { opacity: 0; transform: scale(1.7); }
+  45% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hw-chamas {
+  from { opacity: 0; transform: translateY(0.4em) scaleY(0.4); }
+  30% { opacity: 1; transform: translateY(-0.05em) scaleY(1.15); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hw-labareda {
+  0% { transform: scaleY(0.75); background-position-x: 0; }
+  25% { transform: scaleY(1.08); }
+  50% { transform: scaleY(0.86); }
+  75% { transform: scaleY(1.14); }
+  to { transform: scaleY(0.75); background-position-x: 1.5em; }
+}
+@keyframes hw-fagulha {
+  from { opacity: 0; transform: none; }
+  15% { opacity: 1; }
+  to { opacity: 0; transform: translate(0.25em, -1.5em); }
+}
+@keyframes hw-brasa {
+  from { background-position: 0 40%; }
+  to { background-position: 0 85%; }
+}
+
+@keyframes cine-saida-desliga {
+  30% { opacity: 0.7; } 45% { opacity: 0.1; } 60% { opacity: 0.6; } to { opacity: 0; }
+}

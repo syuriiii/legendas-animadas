@@ -22,6 +22,7 @@ FAMILIA = {
     "dm-serif-display": "DM Serif Display", "fraunces": "Fraunces Variable", "lora": "Lora Variable",
     "dancing-script": "Dancing Script Variable", "pacifico": "Pacifico", "caveat": "Caveat Variable",
     "permanent-marker": "Permanent Marker", "kalam": "Kalam", "lobster": "Lobster", "jetbrains-mono": "JetBrains Mono Variable",
+    "bangers": "Bangers", "bungee": "Bungee",
 }
 # fontes extras instaladas por fontes_novas.py
 from fontes_novas_lista import FONTES as _FX
@@ -237,6 +238,7 @@ def main():
         open(os.path.join(d, "template.json"), "w").write(json.dumps(json_de(m), ensure_ascii=False, indent=2) + "\n")
         ids.append(m["id"])
     from cinematicos import gerar_cine
+    import hollywood  # noqa: F401  (soma as fichas do lote Hollywood à lista CINE)
     ids += gerar_cine()
     # registra no fim da galeria (o primeiro da lista continua sendo o fallback)
     ts = open(NOMES_TS).read()

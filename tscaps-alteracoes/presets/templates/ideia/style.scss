@@ -1,0 +1,140 @@
+@use '../_lib/animation/declared';
+@use '../_lib/animation/exit';
+@use '../_lib/segment-typography' as *;
+@use '../_lib/word-layout' as *;
+@use '../_lib/soft-drop-shadow' as *;
+
+/* Ideia — movimento "ideia". Gerado por modelos-premium/cinematicos.py. */
+.segment {
+  @include segment-typography(
+    $font-family: 'Manrope Variable',
+    $font-size: 4.2cqh,
+    $font-weight: 800,
+    $font-style: normal,
+    $letter-spacing: -0.03em,
+    $line-height: 1.08em,
+    $text-transform: none,
+  );
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  text-rendering: optimizeLegibility;
+}
+
+.line {
+  display: block;
+  position: relative;
+}
+
+.line + .line {
+  margin-top: var(--tscaps-line-spacing, 0em);
+}
+
+.word {
+  @include word-layout(0.12em);
+  position: relative;
+  text-shadow: soft-drop-shadow(0.05, 0.32);
+}
+
+.word.accent {
+  color: var(--tscaps-accent-color, #FFE45C);
+}
+
+/* Contraste de fonte na palavra que carrega a frase. */
+.word.emphasis, .word.entity, .word.number {
+  font-family: var(--tscaps-tag-font-family, 'Permanent Marker');
+  font-weight: 400;
+  font-style: normal;
+  font-size: calc(1em * var(--tscaps-tag-font-scale, 1.35));
+  text-transform: none;
+  letter-spacing: 0em;
+  color: var(--tscaps-tag-color, #FFE45C);
+  margin: 0 calc(var(--tscaps-word-spacing, 0.12em) + 0.2em);
+}
+
+.word {
+  @include declared.animation('hw-pula', 'word', $keyframes: ('hw-pula',));
+  @include declared.plays('word', $entrance: hw-pula 0.42s var(--on-word-being-narrated-starts) cubic-bezier(0.34, 1.45, 0.5, 1) both);
+}
+
+.word.emphasis, .word.entity, .word.number {
+  padding-left: 1.12em;
+}
+.word.emphasis::before, .word.entity::before, .word.number::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1em;
+  height: 1em;
+  margin-top: -0.5em;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0.04em 0.06em rgba(0, 0, 0, 0.55));
+}
+
+.word.emphasis, .word.entity, .word.number {
+  isolation: isolate;
+  @include declared.animation('hw-acende', 'word', $keyframes: ('hw-acende', 'hw-lampada', 'hw-halo',));
+  @include declared.plays('word', $entrance: hw-acende min(0.7s, calc(var(--on-segment-ends, 1s) - var(--on-word-being-narrated-starts)) * 0.85) var(--on-word-being-narrated-starts) linear both);
+}
+.word.emphasis::before, .word.entity::before, .word.number::before {
+  background-image: url('asset:icone-lampada');
+  transform-origin: 50% 90%;
+  animation: hw-lampada min(0.8s, calc(var(--on-segment-ends, 1s) - var(--on-word-being-narrated-starts)) * 0.85) var(--on-word-being-narrated-starts) linear both;
+}
+.word.emphasis::after, .word.entity::after, .word.number::after {
+  content: '';
+  position: absolute;
+  left: -0.6em;
+  top: 50%;
+  width: 2.2em;
+  height: 2.2em;
+  margin-top: -1.15em;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(255, 225, 90, 0.85) 20%, rgba(255, 210, 60, 0.25) 60%, transparent),
+    repeating-conic-gradient(rgba(255, 226, 110, 0.75) 0 9deg, transparent 9deg 30deg);
+  -webkit-mask: radial-gradient(closest-side, #000 40%, transparent);
+  mask: radial-gradient(closest-side, #000 40%, transparent);
+  animation: hw-halo min(2.4s, calc(var(--on-segment-ends, 1s) - var(--on-word-being-narrated-starts)) * 0.85) var(--on-word-being-narrated-starts) linear both;
+}
+
+.segment {
+  @include declared.animation('cine-saida-sobe', 'segment', $keyframes: ('cine-saida-sobe',), $end: 'exit');
+  @include declared.plays('segment', $exit: cine-saida-sobe exit.length(0.32s) exit.delay(var(--on-segment-ends), 0.32s) ease-in both);
+}
+
+@keyframes hw-pula {
+  from { opacity: 0; transform: translateY(0.45em) scale(0.8); }
+  35% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hw-acende {
+  0% { opacity: 0; filter: brightness(0.35); transform: translateY(0.3em); }
+  14% { opacity: 1; transform: none; }
+  30% { filter: brightness(0.35); }
+  34% { filter: brightness(1.2); }
+  40% { filter: brightness(0.4); }
+  48% { filter: brightness(1.5); }
+  70%, to { opacity: 1; filter: brightness(1); transform: none; }
+}
+@keyframes hw-lampada {
+  0% { transform: scale(0) rotate(-40deg); filter: grayscale(1) brightness(0.5); }
+  22% { transform: scale(1.1) rotate(8deg); filter: grayscale(1) brightness(0.5); }
+  30% { transform: none; filter: grayscale(1) brightness(0.5); }
+  34% { filter: brightness(1.2); }
+  40% { filter: grayscale(1) brightness(0.5); }
+  48% { transform: scale(1.35) rotate(-8deg); filter: brightness(1.3); }
+  64% { transform: scale(0.94) rotate(4deg); }
+  to { transform: none; filter: brightness(1.05); }
+}
+@keyframes hw-halo {
+  0%, 15% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  22% { opacity: 1; transform: scale(1.25) rotate(14deg); }
+  to { opacity: 0.9; transform: scale(1.05) rotate(80deg); }
+}
+
+@keyframes cine-saida-sobe {
+  to { opacity: 0; transform: translateY(-0.35em); filter: blur(0.05em); }
+}

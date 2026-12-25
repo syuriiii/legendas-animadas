@@ -113,3 +113,46 @@ Vídeos em `videos/exemplo/cine/<id>.mp4`; lado a lado em `videos/exemplo/vitrin
   Quando: A palavra-chave bate duas vezes como um coração, com a luz pulsando junto; na saída cada letra gira e é sugada como num túnel. Outfit pesada + Apple Garamond itálica vermelha. Amor, emoção, fitness, motivação.
 - **fenda** — movimento *fenda*, saída *catavento*. unbounded 700 + **cormorant** itálico (#B9F3FF). Tom: tech, games, música, urbano.  
   Quando: A palavra-chave chega fatiada em faixas deslocadas com separação RGB e se recompõe; na saída cada letra roda pelo canto como catavento. Unbounded + Apple Garamond itálica. Tech, games, música eletrônica, edits urbanos.
+
+## Lote 6: Hollywood e ícones (`hollywood.py`)
+
+- **chamas** — movimento *chamas*, saída *desliga*. anton 400 + **anton** (#FFB21E). Tom: impacto, polêmica, energia.  
+  Quando: A palavra-chave pega fogo: labaredas atrás, letras em brasa e fagulhas subindo. Polêmica, desafio, promoção quente, treino.
+- **raio** — movimento *raio*, saída *desliga*. archivo 900 + **archivo** (#E9FBFF). Tom: impacto, poder, fé.  
+  Quando: Um raio cai do céu em cima da palavra-chave, com clarão e tremor elétrico. Poder, virada, fé, energia, super-herói.
+- **laser** — movimento *laser*, saída *corte*. orbitron 600 + **orbitron** (#FFD9DC). Tom: tech, ficção, ação.  
+  Quando: Um feixe de laser vermelho atravessa a tela e corta a palavra-chave letra por letra, que sai em brasa e esfria. Tech, ação, lançamento, segredo.
+- **terror** — movimento *terror*, saída *desliga*. creepster 400 + **creepster** (#D90416). Tom: terror, mistério, alerta.  
+  Quando: Filme de terror: a palavra-chave dá um susto, treme e escorre sangue. Erros graves, medo, história real, Halloween.
+- **colosso** — movimento *colosso*, saída *recua*. montserrat 800 + **bungee** (#FFD766). Tom: épico, luxo, premiação.  
+  Quando: Logotipo de estúdio: a palavra-chave gira em 3D, em ouro maciço com volume, e a luz corre pelas letras. Prêmio, meta batida, abertura grandiosa.
+- **galaxia** — movimento *galaxia*, saída *evapora*. league-gothic 400 + **league-gothic** (#FFFFFF). Tom: épico, ficção, história.  
+  Quando: Abertura de saga espacial: a frase inteira deitada em perspectiva, indo embora para o fundo entre as estrelas. Contar história, era uma vez, humor nerd.
+- **quadrinhos** — movimento *quadrinhos*, saída *corte*. bangers 400 + **bangers** (#FFFFFF). Tom: humor, herói, infantil.  
+  Quando: A palavra-chave estoura num balão de impacto de gibi, amarelo e vermelho, com pontinhos de impressão. Humor, herói, infantil, reação exagerada.
+- **holograma** — movimento *holograma*, saída *desliga*. outfit 400 + **outfit** (#7DEBFF). Tom: tech, futuro, IA.  
+  Quando: A palavra-chave é projetada como holograma azul, com cone de luz, linhas e falhas. IA, tecnologia, futuro, produto novo.
+- **letreiro** — movimento *letreiro*, saída *recua*. limelight 400 + **limelight** (#FFF1C2). Tom: show, estreia, evento.  
+  Quando: Placa de cinema com lâmpadas correndo em volta: a palavra-chave cai balançando na placa vermelha. Estreia, evento, convite, anúncio.
+- **projetor** — movimento *projetor*, saída *corte*. limelight 400 + **limelight** (#FFF9E8). Tom: nostalgia, história, humor.  
+  Quando: Cinema antigo: a contagem regressiva do rolo gira atrás da palavra-chave e a imagem treme como película. Nostalgia, bastidores, antes e depois.
+- **bomba** — movimento *bomba*, saída *corte*. black-ops-one 400 + **black-ops-one** (#FFFFFF). Tom: impacto, polêmica, humor.  
+  Quando: Com ícone: cai uma bomba, o pavio treme e ela explode na palavra-chave. Notícia bombástica, revelação, promoção.
+- **foguete** — movimento *foguete*, saída *sobe*. unbounded 700 + **unbounded** (#FFC83D). Tom: crescimento, venda, startup.  
+  Quando: Com ícone: um foguete cruza a tela com rastro de fogo e puxa a palavra-chave. Crescimento, lançamento, resultado, escala.
+- **grana** — movimento *grana*, saída *corte*. montserrat 900 + **montserrat** (#5CF08A). Tom: dinheiro, venda, resultado.  
+  Quando: Com ícone: o saco de dinheiro cai ao lado e chovem notas e moedas na palavra-chave. Faturamento, desconto, comissão, renda.
+- **coroa** — movimento *coroa*, saída *recua*. gloock 400 + **abril-fatface** (#FFD56B). Tom: realeza, autoridade, beleza.  
+  Quando: Com ícone: a coroa despenca, quica e encaixa em cima da palavra-chave, que se espreme e brilha. Autoridade, rainha, melhor do ano, premium.
+- **abducao** — movimento *abducao*, saída *evapora*. gabarito 800 + **gabarito** (#E9FFD6). Tom: ficção, humor, mistério.  
+  Quando: Com ícone: um disco voador chega e puxa as letras da palavra-chave num facho verde. Curiosidade, loucura, segredo, coisa de outro mundo.
+- **claquete** — movimento *claquete*, saída *corte*. bebas-neue 400 + **bebas-neue** (#FFFFFF). Tom: bastidores, cinema, vlog.  
+  Quando: Com ícone: a palavra-chave vem escrita numa claquete de cinema que bate na hora da fala. Bastidores, gravação, parte 1, ação.
+- **sirene** — movimento *sirene*, saída *corte*. oswald 700 + **oswald** (#FFFFFF). Tom: alerta, urgência, notícia.  
+  Quando: Com ícone: a sirene gira e a luz vermelha e azul pisca atrás da palavra-chave. Alerta, urgente, golpe, cuidado, última hora.
+- **alvo** — movimento *alvo*, saída *recua*. space-grotesk 700 + **space-grotesk** (#FFFFFF). Tom: foco, estratégia, ação.  
+  Quando: Com ícone: a mira de filme de espião fecha e trava na palavra-chave, com o alvo ao lado. Meta, foco, público certo, estratégia.
+- **paixao** — movimento *paixao*, saída *evapora*. poppins 700 + **pacifico** (#FF7C93). Tom: amor, gratidão, afeto.  
+  Quando: Com ícone: um coração bate ao lado da palavra-chave e corações sobem dela. Amor, gratidão, casal, família, mãe, declaração.
+- **ideia** — movimento *ideia*, saída *sobe*. manrope 800 + **permanent-marker** (#FFE45C). Tom: dica, ensino, criativo.  
+  Quando: Com ícone: a lâmpada pisca, acende com raios de luz e ilumina a palavra-chave. Dica, ideia, sacada, explicação.

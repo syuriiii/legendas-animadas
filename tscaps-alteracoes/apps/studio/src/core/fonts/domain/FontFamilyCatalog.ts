@@ -101,6 +101,10 @@ export const FONT_FAMILIES: readonly CatalogFamily[] = [
   { family: 'Allura', draws: LATIN },
   { family: 'Pinyon Script', draws: LATIN },
   { family: 'Yellowtail', draws: LATIN },
+  { family: 'Creepster', draws: LATIN },
+  { family: 'Limelight', draws: LATIN },
+  { family: 'Orbitron Variable', draws: LATIN },
+  { family: 'Black Ops One', draws: LATIN },
   /* <<< fontes legenda-ia */
   { family: 'Pacifico', draws: LATIN },
   { family: 'Lobster', draws: LATIN_CYRILLIC },

@@ -1,0 +1,130 @@
+@use '../_lib/animation/declared';
+@use '../_lib/animation/exit';
+@use '../_lib/segment-typography' as *;
+@use '../_lib/word-layout' as *;
+@use '../_lib/soft-drop-shadow' as *;
+
+/* Paixão — movimento "paixao". Gerado por modelos-premium/cinematicos.py. */
+.segment {
+  @include segment-typography(
+    $font-family: 'Poppins',
+    $font-size: 4.2cqh,
+    $font-weight: 700,
+    $font-style: normal,
+    $letter-spacing: -0.02em,
+    $line-height: 1.08em,
+    $text-transform: none,
+  );
+  font-kerning: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  text-rendering: optimizeLegibility;
+}
+
+.line {
+  display: block;
+  position: relative;
+}
+
+.line + .line {
+  margin-top: var(--tscaps-line-spacing, 0em);
+}
+
+.word {
+  @include word-layout(0.12em);
+  position: relative;
+  text-shadow: soft-drop-shadow(0.05, 0.32);
+}
+
+.word.accent {
+  color: var(--tscaps-accent-color, #FF7C93);
+}
+
+/* Contraste de fonte na palavra que carrega a frase. */
+.word.emphasis, .word.entity, .word.number {
+  font-family: var(--tscaps-tag-font-family, 'Pacifico');
+  font-weight: 400;
+  font-style: normal;
+  font-size: calc(1em * var(--tscaps-tag-font-scale, 1.45));
+  text-transform: none;
+  letter-spacing: 0em;
+  color: var(--tscaps-tag-color, #FF7C93);
+  margin: 0 calc(var(--tscaps-word-spacing, 0.12em) + 0.14em);
+}
+
+.word {
+  @include declared.animation('hw-pula', 'word', $keyframes: ('hw-pula',));
+  @include declared.plays('word', $entrance: hw-pula 0.42s var(--on-word-being-narrated-starts) cubic-bezier(0.34, 1.45, 0.5, 1) both);
+}
+
+.word.emphasis, .word.entity, .word.number {
+  padding-left: 1.12em;
+}
+.word.emphasis::before, .word.entity::before, .word.number::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1em;
+  height: 1em;
+  margin-top: -0.5em;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0.04em 0.06em rgba(0, 0, 0, 0.55));
+}
+
+.word.emphasis, .word.entity, .word.number {
+  @include declared.animation('hw-apaixona', 'word', $keyframes: ('hw-apaixona', 'hw-coracao', 'hw-sobem',));
+  @include declared.plays('word', $entrance: hw-apaixona min(0.6s, calc(var(--on-segment-ends, 1s) - var(--on-word-being-narrated-starts)) * 0.85) var(--on-word-being-narrated-starts) cubic-bezier(0.34, 1.45, 0.5, 1) both);
+}
+.word.emphasis::before, .word.entity::before, .word.number::before {
+  background-image: url('asset:icone-coracao');
+  animation: hw-coracao 0.85s var(--on-word-being-narrated-starts) linear infinite;
+}
+.word.emphasis::after, .word.entity::after, .word.number::after {
+  content: '';
+  position: absolute;
+  left: 0.2em;
+  right: -0.4em;
+  bottom: 0.7em;
+  height: 1.7em;
+  background:
+    url('asset:icone-coracao') 6% 100% / 0.5em no-repeat, url('asset:icone-coracao') 34% 62% / 0.32em no-repeat,
+    url('asset:icone-coracao') 58% 88% / 0.44em no-repeat, url('asset:icone-coracao') 80% 48% / 0.3em no-repeat,
+    url('asset:icone-coracao') 97% 78% / 0.52em no-repeat;
+  animation: hw-sobem 1.3s var(--on-word-being-narrated-starts) ease-out infinite;
+}
+
+.segment {
+  @include declared.animation('cine-saida-evapora', 'segment', $keyframes: ('cine-saida-evapora',), $end: 'exit');
+  @include declared.plays('segment', $exit: cine-saida-evapora exit.length(0.5s) exit.delay(var(--on-segment-ends), 0.5s) ease-in both);
+}
+
+@keyframes hw-pula {
+  from { opacity: 0; transform: translateY(0.45em) scale(0.8); }
+  35% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hw-apaixona {
+  from { opacity: 0; transform: scale(0.3); }
+  30% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hw-coracao {
+  0% { transform: scale(0.8); animation-timing-function: ease-out; }
+  14% { transform: scale(1.32) rotate(-6deg); animation-timing-function: ease-in; }
+  28% { transform: scale(0.95); animation-timing-function: ease-out; }
+  42% { transform: scale(1.2) rotate(4deg); animation-timing-function: ease-in; }
+  60%, to { transform: scale(0.92); }
+}
+@keyframes hw-sobem {
+  0% { opacity: 0; transform: translateY(0.7em) scale(0.7); }
+  25% { opacity: 1; }
+  60% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-0.55em) scale(1.08); }
+}
+
+@keyframes cine-saida-evapora {
+  to { opacity: 0; filter: blur(0.22em); transform: translateY(-0.18em); }
+}
